@@ -1,0 +1,91 @@
+# The second half of the sentences. The word lists were finished before these were ever run.
+centre|what matters right now
+centre|anything overdue?
+centre|i forgot what my deadlines are
+centre|việc cần làm hôm nay
+centre|tuần này có gì quan trọng
+centre|next lesson with my student
+centre|bao giờ thi
+centre|im overwhelmed what should i do first
+centre|show my projects and next steps
+centre|hạn nộp bài
+centre|morning overview
+search|look up what i know about PID
+search|cant find my note on thesis
+search|tìm lại bài viết về guitar
+search|đọc lại ghi chú cũ về vi điều khiển
+search|open a note
+search|what did I write down about my gym plan
+map|graph of links between notes
+map|các ghi chú liên quan với nhau thế nào
+freshness|check my notes for mistakes
+freshness|find contradictions
+freshness|ghi chú nào lâu rồi chưa cập nhật
+freshness|notes I havent updated in months
+freshness|thông tin sai hoặc lỗi thời
+freshness|does my second brain disagree with itself
+money|track my expenses
+money|write down that i bought coffee
+money|thu nhập tháng này bao nhiêu
+money|còn bao nhiêu tiền
+money|tiết kiệm mua laptop mới
+money|where does my money go
+money|a student paid me 300k
+money|i want to save 20 million
+money|quản lý tiền
+guard|see what the ai will change before i say yes
+guard|take back the last changes in my vault
+guard|duyệt các chỉnh sửa của claude
+guard|hoàn tác thay đổi trong ghi chú
+guard|claude gave me a json with edits
+guard|approve edits to my notes safely
+panel|is quitting tutoring a good idea
+panel|phân vân giữa hai lựa chọn
+panel|challenge my plan
+panel|cần lời khuyên cho quyết định quan trọng
+panel|pros and cons of moving abroad
+panel|tell me why this is a bad idea
+desk|pick up where the last chat stopped
+desk|leave a task for claude to do later
+desk|việc claude đang làm dở
+desk|my claude chats dont remember each other
+desk|what was claude working on
+parts|how many capacitors are left
+parts|which box are the motor drivers in
+parts|đếm linh kiện trong kho
+parts|có còn điện trở 10k không
+parts|am I missing anything for this circuit
+parts|i bought new sensors, add them to stock
+parts|inventory of electronics
+parts|tìm con esp32 ở hộp nào
+understudy|predict what i would choose
+understudy|teach claude my way of deciding
+understudy|hỏi tôi về cách tôi quyết định
+understudy|a clone of how i think
+lab|test an upgrade safely first
+lab|sandbox vault
+lab|thử công cụ mới mà không ảnh hưởng dữ liệu thật
+lab|made up notes to play with
+simulator|will I reach my goals by 2028
+simulator|compare working more with studying more
+simulator|dự đoán kết quả nếu học nhiều hơn
+simulator|how likely is a scholarship
+simulator|nếu dạy thêm nhiều giờ thì sao
+importer|put my old conversations into my notes
+importer|i have a zip from chatgpt
+importer|đưa tin nhắn cũ vào second brain
+importer|import photos and messages
+book|turn this year into a pdf to print
+book|in sách ảnh cuối năm
+book|make something nice from my photos and chats of the year
+installer|add another tool
+installer|remove the tools again
+installer|where is the backup of my vault
+installer|cài đặt lại
+installer|put my vault back to how it was
+none|book a flight to hanoi
+none|fix my wifi
+none|nấu món gì tối nay
+none|solve this integral
+none|send an email to my teacher
+none|đặt vé xem phim

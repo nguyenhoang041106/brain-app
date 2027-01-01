@@ -1,0 +1,88 @@
+name: Windows
+# Windows minutes count double on a private repository. A commit message with [skip ci] starts nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: Which groups, as a list
+        default: '["tests","stops","lab","page","real","undo"]'
+permissions:
+  contents: write # only for the branches with pictures
+concurrency:
+  group: windows
+  cancel-in-progress: true
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(inputs.groups || '["tests","stops","lab","page","real","undo"]') }}
+    name: ${{ matrix.group }}
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: tzutil //s "SE Asia Standard Time"
+      - name: Go tests
+        if: matrix.group == 'tests'
+        run: |
+          set -o pipefail
+          go vet . && go test -v . | grep -v '^=== '
+          cd installer && go vet . && go test -v -skip 'Stopped' . | grep -v '^=== '
+      - name: Go tests that stop the installer in the middle
+        if: matrix.group == 'stops'
+        run: set -o pipefail; cd installer && go test -v -timeout 20m -run Stopped . | grep -v '^=== '
+      - name: Build the programs
+        run: |
+          sh build.sh && sh installer/build.sh && sha256sum "Brain app.exe" "installer/Second Brain installer.exe"
+          unzip -p installer/payload/brain-app-1.0.0.zip "brain-app-1.0.0/Brain app.exe" | cmp - "Brain app.exe" && echo "the installer brings exactly this program"
+      - name: Thonny, as its own website offers it
+        if: contains('real undo', matrix.group)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R thonny/thonny -p 'thonny-*.exe' -D thonny && ls -l thonny
+          file=$(ls thonny/*.exe | grep -v -e py38 -e arm64 | head -1); echo "$file"
+          powershell -NoProfile -Command "Start-Process -Wait -FilePath '$file' -ArgumentList '/VERYSILENT','/CURRENTUSER','/NORESTART','/SUPPRESSMSGBOXES'"
+      - name: The vault test lab
+        if: matrix.group == 'lab'
+        run: |
+          p=(); set +e
+          python check/run.py lab "Brain app.exe" 1 normal > 1.txt 2>&1 & p+=($!)
+          python check/run.py lab "Brain app.exe" 2 large once twice odd > 2.txt 2>&1 & p+=($!)
+          python installer/check/run.py lab "installer/Second Brain installer.exe" > 3.txt 2>&1 & p+=($!)
+          bad=0; for x in "${p[@]}"; do wait $x || bad=1; done; cat 1.txt 2.txt 3.txt; exit $bad
+      - name: The pages in Edge
+        if: matrix.group == 'page'
+        run: |
+          a=0; b=0
+          python check/run.py page "Brain app.exe" || a=1
+          python installer/check/run.py page "installer/Second Brain installer.exe" || b=1
+          mkdir -p pictures/installer && mv installer/pictures/* pictures/installer/; exit $((a + b))
+      - name: Install everything and open every tool from the app, like a person
+        if: matrix.group == 'real'
+        run: python check/run.py real "installer/Second Brain installer.exe"
+      - name: The installer in its own window, every shortcut, and the undo
+        if: matrix.group == 'undo'
+        run: |
+          a=0; python installer/check/run.py real "installer/Second Brain installer.exe" || a=1
+          mkdir -p pictures && mv installer/pictures/* pictures/; exit $a
+      - name: Keep the pictures on their own branch
+        if: always() && contains('page real undo', matrix.group)
+        run: |
+          test -d pictures || exit 0
+          cd pictures && git init -q -b "pictures-${{ matrix.group }}" . && git add -A
+          git -c user.name="Nguyễn Hoàng" -c user.email="346191362+nguyenhoang041106@users.noreply.github.com" commit -qm "Pictures of run ${{ github.run_id }} [skip ci]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Brain app</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="texts.js" defer></script>
+<script src="map.js" defer></script>
+<script src="app.js" defer></script>
+<script src="home.js" defer></script>
+</head>
+<body>
+<header id="bar">
+  <a id="brand" href="#"><img src="icon.svg" alt="" width="26" height="26"><span>Brain app</span></a>
+  <nav id="views">
+    <a href="#" data-t="navHome"></a><a href="#today" data-t="navToday"></a><a href="#notes" data-t="navNotes"></a><a href="#map" data-t="navMap"></a><a href="#facts" data-t="navFacts"></a>
+  </nav>
+  <div id="langs" role="group" aria-label="Language / Ngôn ngữ"><button data-lang="en" lang="en">English</button><button data-lang="vi" lang="vi">Tiếng Việt</button></div>
+</header>
+
+<main id="home" hidden>
+  <p id="away" hidden></p>
+  <label id="ask-label" for="ask" data-t="askTitle"></label>
+  <input id="ask" type="search" autocomplete="off" spellcheck="false">
+  <p id="tries"></p>
+  <p id="home-error" class="error" role="alert"></p>
+  <div id="answers" hidden aria-live="polite"></div>
+  <div id="front">
+    <div id="hints"></div>
+    <section id="day" hidden></section>
+    <section id="folder-missing" hidden></section>
+    <h2 data-t="allTitle"></h2>
+    <div id="all"></div>
+  </div>
+  <details id="own">
+    <summary data-t="ownTitle"></summary>
+    <p data-t="ownAbout"></p>
+    <form id="own-form">
+      <label><span data-t="ownName"></span><input name="name" required maxlength="80"></label>
+      <label><span data-t="ownDoes"></span><input name="does" required maxlength="300"></label>
+      <label><span data-t="ownWords"></span><input name="words" maxlength="1000"></label>
+      <label><span data-t="ownOpen"></span><input name="open" spellcheck="false"></label>
+      <label><span data-t="ownSay"></span><textarea name="say" rows="2"></textarea></label>
+      <p id="own-error" class="error" role="alert"></p>
+      <button data-t="ownAdd"></button>
+    </form>
+  </details>
+  <footer id="foot"></footer>
+</main>
+
+<main id="start" hidden>
+  <h1 data-t="startTitle"></h1>
+  <p data-t="startAbout"></p>
+  <div id="suggestions"></div>
+  <form id="open">
+    <label for="folder" data-t="startOther"></label>
+    <div class="row">
+      <input id="folder" autocomplete="off" spellcheck="false" placeholder="C:\Users\you\Documents\Second Brain">
+      <button data-t="startOpen"></button>
+    </div>
+    <p class="hint" data-t="startHow"></p>
+  </form>
+  <p id="open-error" class="error" role="alert"></p>
+</main>
+
+<div id="app" hidden>
+  <nav id="side" aria-labelledby="search">
+    <div id="top">
+      <input id="search" type="search" autocomplete="off" spellcheck="false">
+      <p id="status" role="status"></p>
+    </div>
+    <div id="list"></div>
+  </nav>
+  <article id="note" tabindex="-1"></article>
+</div>
+
+<section id="map" hidden>
+  <header><h1 id="map-title"></h1><p id="map-about"></p></header>
+  <div id="map-box"></div>
+</section>
+
+<section id="page" hidden>
+  <header><h1 id="page-title"></h1><p id="page-about"></p><button id="page-new" data-t="pageNew"></button><a id="page-check" href="#check" data-t="pageCheck"></a></header>
+  <div id="page-trouble"></div>
+  <iframe id="frame" sandbox="allow-same-origin" hidden></iframe>
+</section>
+
+<section id="check" hidden>
+  <h1 data-t="checkTitle"></h1>
+  <p id="check-error" class="error" role="alert"></p>
+  <h2 data-t="oldTitle"></h2>
+  <p><label for="days" data-t="oldThan"></label>
+    <select id="days"><option value="30"></option><option value="90" selected></option><option value="180"></option><option value="365"></option></select></p>
+  <p id="old-about" class="about"></p>
+  <table id="old"></table>
+  <h2 data-t="brokenTitle"></h2>
+  <p id="broken-about" class="about"></p>
+  <div id="broken"></div>
+</section>
+</body>
+</html>

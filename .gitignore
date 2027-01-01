@@ -1,0 +1,5 @@
+Brain app.exe
+*.exe
+/pictures/
+/dist/
+/data/

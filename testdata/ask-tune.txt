@@ -1,0 +1,86 @@
+# Sentences as a person would type them, written before the word lists of the tools.
+# What should come first | the sentence. "none" means that no tool fits.
+centre|what do i have to do today
+centre|whats due this week
+centre|hôm nay có gì
+centre|hom nay phai lam gi
+centre|sắp tới có deadline nào không
+centre|do I teach tonight?
+centre|when is my next exam
+centre|lịch dạy hôm nay
+centre|what should I work on next
+centre|plan for the day
+search|find the note about kalman filter
+search|where did I write about my AGV
+search|tìm ghi chú về điện áp
+search|i wrote something about a scholarship, where is it
+search|search my notes
+search|mở ghi chú
+map|show how my notes are connected
+map|sơ đồ liên kết các ghi chú
+freshness|which notes are out of date
+freshness|my notes say two different dates
+freshness|thông tin nào đã cũ
+freshness|ghi chú bị mâu thuẫn
+freshness|is anything in my second brain wrong
+freshness|old facts
+money|i got paid for a lesson
+money|how much did I spend this month
+money|ghi lại chi tiêu
+money|hôm nay tiêu 50k ăn trưa
+money|am i saving enough for the trip
+money|nhận lương dạy thêm
+money|budget
+money|how long until I can afford a new laptop
+guard|claude wants to change my notes
+guard|review edits before they happen
+guard|undo what claude did to my notes
+guard|xem trước thay đổi claude muốn sửa
+guard|claude sửa sai ghi chú, muốn quay lại
+guard|i have a plan file from claude
+panel|should I take this internship
+panel|help me decide between two offers
+panel|nên học thạc sĩ hay đi làm
+panel|i need someone to argue against my idea
+panel|quyết định lớn
+desk|continue the work from another chat
+desk|claude forgot what we were doing last time
+desk|giao việc cho claude
+desk|list of tasks for claude
+desk|chat mới tiếp tục việc cũ
+parts|do I have a 10k resistor
+parts|where did I put the esp32
+parts|tôi có bao nhiêu tụ điện
+parts|cần mua linh kiện gì cho mạch này
+parts|kicad bom missing components
+parts|print labels for my boxes
+parts|linh kiện để đâu
+understudy|how do I usually make decisions
+understudy|interview me
+understudy|make claude think like me
+understudy|phỏng vấn cách tôi suy nghĩ
+lab|try something without breaking my vault
+lab|fake vault for testing
+lab|vault giả để thử
+lab|check what a program changed in my notes
+simulator|what are my chances of getting into a masters
+simulator|what happens if I tutor more hours next year
+simulator|mô phỏng tương lai
+simulator|khả năng đạt mục tiêu năm sau
+importer|bring my old chatgpt chats into obsidian
+importer|import facebook messages
+importer|nhập dữ liệu từ facebook
+importer|I downloaded my claude export
+book|print a book of my year
+book|sách kỷ niệm năm nay
+book|yearbook with photos
+installer|install the tool that is missing
+installer|uninstall everything
+installer|cài thêm công cụ
+installer|restore the backup of my vault
+installer|gỡ hết công cụ
+none|order a pizza
+none|play some music
+none|thời tiết ngày mai
+none|write python code for a website
+none|dịch câu này sang tiếng anh

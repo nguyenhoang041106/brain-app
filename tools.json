@@ -1,0 +1,179 @@
+{
+  "groups": [
+    {"id": "day", "en": "Your day and money", "vi": "Hôm nay và tiền bạc"},
+    {"id": "notes", "en": "Your notes", "vi": "Ghi chú của bạn"},
+    {"id": "think", "en": "Decide and plan", "vi": "Quyết định và lên kế hoạch"},
+    {"id": "claude", "en": "Work with Claude", "vi": "Làm việc với Claude"},
+    {"id": "things", "en": "Parts, tests and keepsakes", "vi": "Linh kiện, thử nghiệm và kỷ niệm"}
+  ],
+  "tools": [
+    {
+      "id": "centre", "name": "Command centre", "group": "day", "kind": "inside", "go": "#today", "file": "command_centre.py", "python": true,
+      "want": {"en": "See what matters today", "vi": "Xem hôm nay có gì quan trọng"},
+      "does": {"en": "One page with your deadlines, lessons, projects and goals, read from your notes.", "vi": "Một trang có hạn nộp, buổi dạy, dự án và mục tiêu, lấy từ ghi chú của bạn."},
+      "button": {"en": "Show my day", "vi": "Xem hôm nay"},
+      "find": [
+        "what do I have to do today", "what should I work on now", "what is due this week", "upcoming deadlines", "when is my exam", "my schedule for today",
+        "which lessons do I teach this week", "overview of my projects", "what is late or overdue", "what is urgent", "plan my day", "next step for my projects", "agenda", "priorities", "to do list", "calendar for the next days", "remind me what is coming up", "command centre", "daily page", "dashboard", "goals this month", "what comes first", "start my morning", "plan for the day", "I forgot my deadlines", "my next lesson with a student",
+        "hôm nay có gì", "hôm nay phải làm gì", "tuần này có gì", "ngày mai có gì", "sắp tới có deadline nào", "hạn nộp", "khi nào thi", "bao giờ thi", "lịch thi", "lịch học", "lịch dạy hôm nay", "buổi dạy tiếp theo", "việc quan trọng nhất", "việc cần làm", "việc gấp", "trễ hạn", "quá hạn", "dự án đang làm", "kế hoạch hôm nay", "mục tiêu tháng này", "nên làm gì trước"
+      ]
+    },
+    {
+      "id": "money", "name": "Money cockpit", "group": "day", "kind": "launch", "file": "Money cockpit.html",
+      "want": {"en": "Write down money, or see where it goes", "vi": "Ghi thu chi, xem tiền đi đâu"},
+      "does": {"en": "Your income, spending and savings goals on one page that stays on this laptop.", "vi": "Thu nhập, chi tiêu và mục tiêu tiết kiệm trên một trang, chỉ nằm trên máy này."},
+      "button": {"en": "Open my money", "vi": "Mở trang tiền"},
+      "first": {"en": "Type an amount and press Enter. Press Save when you are done.", "vi": "Gõ số tiền rồi nhấn Enter. Xong thì nhấn Save."},
+      "find": [
+        "how much money did I spend", "write down an expense", "I bought something", "I paid for food", "I got paid", "a student paid for lessons", "my income this month", "tuition fees I received", "spending this month", "budget", "savings goal", "save money for a trip", "save up ten million", "can I afford a new laptop", "how long until I can buy", "track my money", "how much is left", "finance", "salary", "cash", "bills and rent", "where did my money go", "costs",
+        "ghi chi tiêu", "ghi lại thu chi", "hôm nay tiêu bao nhiêu", "tiêu 50k ăn trưa", "mua cà phê", "nhận lương", "tiền dạy thêm", "học phí đã nhận", "thu nhập tháng này", "tiền còn lại bao nhiêu", "tiết kiệm tiền", "tiết kiệm mua laptop", "ngân sách", "quản lý tiền bạc", "tiền đi đâu hết", "trả tiền nhà", "chi phí", "đủ tiền mua không"
+      ]
+    },
+    {
+      "id": "search", "name": "Notes", "group": "notes", "kind": "inside", "go": "#notes", "own": true,
+      "want": {"en": "Find or read a note", "vi": "Tìm hoặc đọc một ghi chú"},
+      "does": {"en": "Searches every word of your notes, with or without accents. You can also just type it in the box above.", "vi": "Tìm từng chữ trong ghi chú, có dấu hay không dấu. Bạn cũng có thể gõ ngay vào ô ở trên."},
+      "button": {"en": "Show my notes", "vi": "Xem ghi chú"},
+      "find": [
+        "find a note", "search my notes", "where did I write about", "I wrote something down", "open a note", "read my notes", "look something up in my second brain", "what do I know about", "what did I write about", "show me the note about", "I cannot find my note", "list of all notes",
+        "tìm ghi chú", "tìm ghi chú về", "mở ghi chú", "đọc ghi chú", "tôi đã viết gì về", "ghi chú nằm ở đâu", "tra cứu trong second brain", "xem lại bài đã viết", "danh sách ghi chú"
+      ]
+    },
+    {
+      "id": "map", "name": "Link map", "group": "notes", "kind": "inside", "go": "#map", "own": true,
+      "want": {"en": "See how notes hang together", "vi": "Xem các ghi chú liên kết ra sao"},
+      "does": {"en": "Draws every note as a dot and every link as a line.", "vi": "Vẽ mỗi ghi chú là một chấm, mỗi liên kết là một đường."},
+      "button": {"en": "Show the map", "vi": "Xem sơ đồ"},
+      "find": [
+        "map of my notes", "graph of my notes", "how are my notes connected", "links between notes", "which notes belong together", "network of notes", "connections", "picture of my second brain", "related notes",
+        "sơ đồ ghi chú", "bản đồ ghi chú", "liên kết giữa các ghi chú", "ghi chú nào liên quan", "mạng lưới ghi chú"
+      ]
+    },
+    {
+      "id": "freshness", "name": "Fact freshness", "group": "notes", "kind": "inside", "go": "#facts", "file": "fact_freshness.py", "python": true,
+      "want": {"en": "Find facts that are old or contradict each other", "vi": "Tìm thông tin cũ hoặc mâu thuẫn trong ghi chú"},
+      "does": {"en": "Checks dates and numbers in your notes and lists what is old, undated or said in two ways.", "vi": "Kiểm tra ngày và con số trong ghi chú, liệt kê chỗ đã cũ, thiếu ngày hoặc ghi hai kiểu khác nhau."},
+      "button": {"en": "Check my facts", "vi": "Kiểm tra thông tin"},
+      "find": [
+        "which notes are out of date", "outdated notes", "old facts", "is my second brain still right", "two notes say something different", "notes contradict each other", "contradictions", "wrong dates in my notes", "check my notes for errors", "stale information", "what needs updating", "not updated for a long time", "two different numbers for the same thing", "broken links in my notes", "clean up my notes", "fact check", "conflict between notes",
+        "ghi chú nào đã cũ", "thông tin lỗi thời", "thông tin sai", "ghi chú mâu thuẫn", "hai ghi chú nói khác nhau", "cần cập nhật ghi chú nào", "lâu chưa cập nhật", "kiểm tra thông tin", "ngày ghi sai", "dọn dẹp ghi chú", "link hỏng"
+      ]
+    },
+    {
+      "id": "guard", "name": "Safe-edit guard", "group": "notes", "kind": "launch", "file": "safe_edit_guard.py", "python": true,
+      "want": {"en": "Look at changes before Claude edits my notes, or undo them", "vi": "Xem trước khi Claude sửa ghi chú, hoặc hoàn tác"},
+      "does": {"en": "Shows every change Claude plans for your notes, makes it after your yes, and takes it back in one step.", "vi": "Cho xem mọi thay đổi Claude định làm, chỉ sửa khi bạn đồng ý, và trả lại như cũ trong một bước."},
+      "button": {"en": "Open the guard", "vi": "Mở công cụ duyệt sửa"},
+      "first": {"en": "Press Plan and choose the plan file that Claude gave you. It is usually in Downloads.", "vi": "Nhấn Plan rồi chọn tệp kế hoạch Claude đưa. Tệp thường nằm trong Downloads."},
+      "find": [
+        "Claude wants to change my notes", "see changes before they happen", "review what Claude will edit", "preview an edit", "undo the last edit", "undo what Claude did", "Claude broke my notes", "take back a change", "restore a note to its old version", "approve an edit plan", "plan file from Claude", "json file with changes", "apply changes to my vault safely", "let Claude edit my notes", "history of edits", "wrong edit in my notes", "accept or refuse changes",
+        "Claude muốn sửa ghi chú", "xem trước thay đổi", "duyệt thay đổi", "hoàn tác chỉnh sửa", "hoàn tác lần sửa vừa rồi", "Claude sửa sai ghi chú", "quay lại bản cũ của ghi chú", "trả ghi chú về như trước", "tệp kế hoạch của Claude", "đồng ý cho Claude sửa", "an toàn khi sửa ghi chú"
+      ]
+    },
+    {
+      "id": "importer", "name": "Life archive importer", "group": "notes", "kind": "launch", "file": "LifeArchiveImporter.exe",
+      "want": {"en": "Bring old chats and photos into my notes", "vi": "Đưa đoạn chat và ảnh cũ vào ghi chú"},
+      "does": {"en": "Turns an export from Claude, ChatGPT or Facebook into dated, linked notes, after a preview.", "vi": "Biến tệp xuất từ Claude, ChatGPT hoặc Facebook thành ghi chú có ngày và liên kết, sau khi xem trước."},
+      "button": {"en": "Open the importer", "vi": "Mở công cụ nhập"},
+      "first": {"en": "Put the export ZIP into its folder “Put exports here”, then look through the preview.", "vi": "Bỏ tệp ZIP đã xuất vào thư mục “Put exports here”, rồi xem trước."},
+      "find": [
+        "import my old chats", "bring ChatGPT conversations into Obsidian", "export from Claude", "Claude export zip", "Facebook messages", "Messenger archive", "import old photos", "turn my chat history into notes", "I downloaded my data", "archive of my life", "move old messages into my second brain", "import an export file", "conversations.json",
+        "nhập đoạn chat cũ", "đưa chat cũ vào ghi chú", "tin nhắn facebook", "tin nhắn messenger cũ", "nhập dữ liệu", "tải dữ liệu từ chatgpt", "lịch sử trò chuyện", "nhập ảnh cũ", "tệp xuất từ claude"
+      ]
+    },
+    {
+      "id": "panel", "name": "Advisor panel", "group": "think", "kind": "say",
+      "want": {"en": "Get help with a big decision", "vi": "Cần giúp với một quyết định lớn"},
+      "does": {"en": "Six critics argue about your decision, using your own goals and past choices. It runs in a Claude chat.", "vi": "Sáu người phản biện tranh luận về quyết định của bạn, dựa trên mục tiêu và lựa chọn cũ. Chạy trong một chat Claude."},
+      "button": {"en": "Copy the words for Claude", "vi": "Chép câu để gửi Claude"},
+      "say": {"en": "Advisor panel: should I … ?", "vi": "Advisor panel: tôi có nên … không?"},
+      "first": {"en": "Open a new Claude chat, paste, finish the sentence. Connect the vault folder or attach your goals.", "vi": "Mở chat Claude mới, dán vào, viết nốt câu. Kết nối thư mục vault hoặc đính kèm mục tiêu."},
+      "find": [
+        "help me decide", "should I take this job", "should I do this", "is it a good idea to", "big decision", "choose between two options", "I cannot decide", "torn between", "pros and cons", "give me a second opinion", "argue against my plan", "criticise my idea", "what could go wrong with my plan", "advice on a choice", "debate my decision", "which offer is better", "is it worth it", "am I making a mistake", "devil's advocate",
+        "giúp tôi quyết định", "có nên đi làm không", "tôi có nên", "nên chọn cái nào", "quyết định lớn", "phân vân", "chọn giữa hai phương án", "ưu và nhược điểm", "xin lời khuyên", "phản biện ý tưởng của tôi", "kế hoạch này có ổn không", "nên hay không nên", "có đáng không", "nên học tiếp hay đi làm", "nên học thạc sĩ không"
+      ]
+    },
+    {
+      "id": "simulator", "name": "Future simulator", "group": "think", "kind": "launch", "file": "Future Simulator.html",
+      "want": {"en": "See how likely my goals are", "vi": "Xem khả năng đạt mục tiêu"},
+      "does": {"en": "Plays your time and money plans forward many times and shows how often each goal works out.", "vi": "Chạy thử kế hoạch thời gian và tiền bạc nhiều lần, cho thấy mỗi mục tiêu đạt được bao nhiêu phần trăm."},
+      "button": {"en": "Open the simulator", "vi": "Mở mô phỏng"},
+      "first": {"en": "Fill in the ten numbers at the top. Until then it shows a made-up student.", "vi": "Điền mười con số ở đầu trang. Chưa điền thì nó hiện một sinh viên tưởng tượng."},
+      "find": [
+        "what are my chances", "how likely is my goal", "will I reach my goal in time", "simulate my future", "what happens if I work more hours", "what if I study more", "compare two plans for next year", "probability of getting a scholarship", "chance to get into a master's", "my life in two years", "plan for the next years", "predict the result", "scenario", "what if I tutor less",
+        "mô phỏng tương lai", "khả năng đạt mục tiêu", "xác suất đạt học bổng", "cơ hội học thạc sĩ", "nếu làm thêm giờ thì sao", "nếu học nhiều hơn thì sao", "dự đoán tương lai", "so sánh hai kế hoạch", "kế hoạch năm sau", "liệu có kịp không"
+      ]
+    },
+    {
+      "id": "understudy", "name": "Digital understudy", "group": "think", "kind": "launch", "file": "Digital Understudy.html",
+      "want": {"en": "Teach a copy of how I decide", "vi": "Dạy một bản sao cách tôi quyết định"},
+      "does": {"en": "Interviews you about how you decide, then tests whether it can predict your choices.", "vi": "Phỏng vấn về cách bạn quyết định, rồi thử xem có đoán đúng lựa chọn của bạn không."},
+      "button": {"en": "Open the interview", "vi": "Mở phỏng vấn"},
+      "first": {"en": "Press See the example to look around. About ten answers are enough to begin.", "vi": "Nhấn See the example để xem thử. Khoảng mười câu trả lời là đủ để bắt đầu."},
+      "find": [
+        "interview me", "ask me questions about myself", "how do I usually decide", "make Claude think like me", "a copy of me", "digital twin", "digital clone", "learn how I think", "predict my choices", "answer like I would", "my decision rules", "describe my way of thinking",
+        "phỏng vấn tôi", "hỏi tôi về bản thân", "bản sao của tôi", "cách tôi suy nghĩ", "cách tôi quyết định", "dạy claude nghĩ giống tôi", "đoán lựa chọn của tôi", "trả lời như tôi"
+      ]
+    },
+    {
+      "id": "desk", "name": "Shared desk", "group": "claude", "kind": "say",
+      "want": {"en": "Leave a task for Claude, or carry on where a chat stopped", "vi": "Giao việc cho Claude, hoặc làm tiếp việc ở chat trước"},
+      "does": {"en": "A small task board that all your Claude chats can read, so a new chat continues the old one's work.", "vi": "Bảng việc nhỏ mà mọi chat Claude đều đọc được, nên chat mới làm tiếp việc của chat cũ."},
+      "button": {"en": "Copy the words for Claude", "vi": "Chép câu để gửi Claude"},
+      "say": {"en": "Next task.", "vi": "Next task."},
+      "more": {"en": "Put this on the desk: …", "vi": "Put this on the desk: …"},
+      "first": {"en": "Open a new Claude chat and paste. “Next task.” carries on. “Put this on the desk: …” adds something new.", "vi": "Mở chat Claude mới rồi dán. “Next task.” là làm tiếp. “Put this on the desk: …” là thêm việc mới."},
+      "find": [
+        "continue the work from my last chat", "carry on where Claude stopped", "Claude forgot what we did", "give Claude a task", "task list for Claude", "hand over to a new chat", "new chat does not know anything", "my chats do not remember each other", "my chat got too long", "the chat ran out", "what is Claude still working on", "unfinished work with Claude", "next task", "put this on the desk", "share work between chats", "leave something for later for Claude",
+        "làm tiếp việc ở chat trước", "chat mới không nhớ gì", "claude quên việc đang làm", "giao việc cho claude", "danh sách việc cho claude", "bàn giao sang chat mới", "chat quá dài", "việc còn dang dở với claude", "để việc lại cho claude làm sau"
+      ]
+    },
+    {
+      "id": "parts", "name": "Parts brain", "group": "things", "kind": "launch", "file": "parts_brain.py", "python": true,
+      "want": {"en": "Check which parts I have and where", "vi": "Xem có linh kiện nào, để ở đâu"},
+      "does": {"en": "Knows your electronic parts, which box they are in and what a project still needs.", "vi": "Biết bạn có linh kiện điện tử nào, ở hộp nào và dự án còn thiếu gì."},
+      "button": {"en": "Open my parts", "vi": "Mở kho linh kiện"},
+      "first": {"en": "Write one part on a line, such as: 25 10k resistor @Box 1. Nothing is written before you press Save.", "vi": "Mỗi dòng một linh kiện, ví dụ: 25 điện trở 10k @Box 1. Chưa nhấn Save thì chưa ghi gì."},
+      "find": [
+        "do I have a resistor", "how many capacitors do I have", "which box is my esp32 in", "where is my soldering wire", "where did I put my parts", "electronic parts", "components in stock", "inventory", "what do I need to buy for my circuit", "missing parts for a project", "shopping list from KiCad", "bill of materials", "bom", "I bought new parts", "count my parts", "labels for boxes", "I used two sensors", "motor driver", "arduino and modules in my drawer", "transistor diode led ic", "pcb parts",
+        "có điện trở không", "có bao nhiêu tụ điện", "linh kiện để ở đâu", "linh kiện nằm ở hộp nào", "kho linh kiện", "đếm linh kiện", "cần mua linh kiện gì", "mạch này còn thiếu gì", "danh sách mua linh kiện", "vừa mua linh kiện mới", "in nhãn dán hộp", "cảm biến", "vi điều khiển", "động cơ", "tìm linh kiện"
+      ]
+    },
+    {
+      "id": "book", "name": "Book of your year", "group": "things", "kind": "launch", "file": "book_of_your_year.py", "python": true,
+      "want": {"en": "Make a printable book of a year", "vi": "Làm một cuốn sách về một năm"},
+      "does": {"en": "Puts your imported chats, photos and projects of one year into a book you can print.", "vi": "Gom đoạn chat, ảnh và dự án trong một năm thành một cuốn sách in được."},
+      "button": {"en": "Open the book maker", "vi": "Mở công cụ làm sách"},
+      "first": {"en": "Press Open the example first. Your own book needs an import with the life archive importer.", "vi": "Nhấn Open the example trước. Sách của bạn cần dữ liệu đã nhập bằng life archive importer."},
+      "find": [
+        "make a book of my year", "print my year", "yearbook", "photo book", "photo album", "book as a present", "memories of this year", "pdf of my year", "look back at the year", "keepsake",
+        "làm sách về năm nay", "in sách ảnh", "sách kỷ niệm", "album ảnh", "nhìn lại một năm", "kỷ niệm trong năm", "in thành sách"
+      ]
+    },
+    {
+      "id": "lab", "name": "Vault test lab", "group": "things", "kind": "launch", "file": "vault_test_lab.py", "python": true,
+      "want": {"en": "Try something without risking my notes", "vi": "Thử một thứ mà không đụng tới ghi chú thật"},
+      "does": {"en": "Makes a made-up vault to try new things on, and shows exactly what a program changed.", "vi": "Tạo một vault giả để thử đồ mới, và cho thấy một chương trình đã đổi gì."},
+      "button": {"en": "Open the test lab", "vi": "Mở phòng thử"},
+      "first": {"en": "Press Make it in a new folder for a made-up vault.", "vi": "Nhấn Make it in a new folder để tạo một vault giả."},
+      "find": [
+        "make a fake vault", "test something on a copy", "try a new tool safely", "experiment without breaking my notes", "made-up vault", "practice vault", "see what a program changed in my vault", "compare the vault before and after", "is this plugin safe", "test an upgrade",
+        "tạo vault giả", "vault thử nghiệm", "thử công cụ mới an toàn", "thử mà không hỏng ghi chú", "so sánh vault trước và sau", "chương trình đã đổi gì trong vault"
+      ]
+    },
+    {
+      "id": "installer", "name": "Second Brain installer", "group": "things", "kind": "installer",
+      "want": {"en": "Add a tool, remove one, or bring back the backup", "vi": "Thêm hoặc gỡ công cụ, lấy lại bản sao lưu"},
+      "does": {"en": "Adds the tools you tick after a full backup of your vault, and undoes everything in one step.", "vi": "Sao lưu toàn bộ vault rồi thêm công cụ bạn chọn, và gỡ hết trong một bước."},
+      "button": {"en": "Open the installer", "vi": "Mở trình cài đặt"},
+      "find": [
+        "install a tool", "add a missing tool", "a tool is not on this laptop", "remove a tool", "uninstall", "undo the installation", "update my tools", "backup of my vault", "restore my vault from the backup", "get my old vault back", "new laptop, set everything up again",
+        "cài công cụ", "cài thêm công cụ", "gỡ công cụ", "gỡ cài đặt", "sao lưu vault", "khôi phục vault", "khôi phục bản sao lưu", "cập nhật công cụ", "máy mới cài lại từ đầu"
+      ]
+    }
+  ],
+  "same": [
+    ["điện trở", "resistor"], ["tụ điện", "capacitor"], ["động cơ", "motor"], ["cảm biến", "sensor"], ["dây", "wire"], ["pin", "battery"],
+    ["học bổng", "scholarship"], ["thạc sĩ", "master"], ["hạn nộp", "deadline"], ["học phí", "tuition"], ["luận văn", "thesis"]
+  ]
+}

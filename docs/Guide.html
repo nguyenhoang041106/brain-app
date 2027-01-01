@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain app: guide</title>
+<style>
+:root { color-scheme: light dark; --bg: #fff; --text: #1b222b; --soft: #5a6573; --line: #dbe0e7; }
+@media (prefers-color-scheme: dark) { :root { --bg: #15191e; --text: #e4e9ee; --soft: #9eaab7; --line: #313942; } }
+body { max-width: 46rem; margin: 0 auto; padding: 2.2rem 1.5rem; background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1 { margin: 0 0 .3rem; line-height: 1.2; } h2 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; }
+p { margin: .4rem 0; } ol, ul { margin: .3rem 0; padding-left: 1.4rem; } li { margin: .35rem 0; }
+img { display: block; width: 100%; margin: .8rem 0; border: 1px solid var(--line); border-radius: 6px; }
+.soft { color: var(--soft); }
+@media print { body { padding: 0; font-size: 11pt; } }
+</style>
+</head>
+<body>
+<h1>Brain app</h1>
+<p class="soft">Version 1.0.0. You only have to remember this one. It knows the others.</p>
+
+<h2>Begin</h2>
+<ol>
+<li>Double-click <strong>Brain app</strong>. The Second Brain installer 1.1.0 makes its shortcut on the desktop.</li>
+<li>If it asks where your notes are, choose the folder. After the installer it knows that already.</li>
+<li>Type what you want to do, as you would say it to a friend. English and Vietnamese both work, with or without accents.</li>
+<li>The fitting tool comes up with one line on what it does. Press its button, or press Enter twice.</li>
+</ol>
+<img src="pictures/question.png" alt="The question: do I have a 10k resistor. The answer from the notes is 25 in Box 1, and the parts tool is offered.">
+<p>When nothing fits, it says so. One button then copies your question, with the list of your tools, for a new Claude chat.</p>
+
+<h2>What is in the window</h2>
+<ul>
+<li><strong>What can I do?</strong> The question, everything you can do here, and what waits for you: a plan from Claude in Downloads, an export of your chats, an old money summary.</li>
+<li><strong>Today.</strong> The page of the command centre, made new each day.</li>
+<li><strong>Notes.</strong> Search and read every note. <strong>Map</strong> shows how they are linked.</li>
+<li><strong>Facts.</strong> The report of old and contradicting facts.</li>
+</ul>
+<img src="pictures/home.png" alt="The first page with the question, two hints, the first task of today and the list of everything.">
+<p>Money, parts, the safe-edit guard, the understudy, the simulator, the importer, the book and the test lab open in windows of their own. The advisor panel and the shared desk live in the Claude app, so their button copies the words to say there.</p>
+
+<h2>Make it yours</h2>
+<ul>
+<li>It remembers which tool you open for which words, and offers that one first the next time.</li>
+<li><strong>Add something of your own</strong> is at the end of the list. It can be a program, a folder, a web page, or words that you say to Claude.</li>
+<li>The switch at the top right changes between English and Vietnamese.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>It reads your notes and never changes them. Only a tool that you open yourself can do that, after you press its button.</li>
+<li>Nothing leaves the laptop, and there is no AI in it. It compares your words with example sentences, so it can be wrong. The full list is always below the answer.</li>
+<li>It ends by itself a few seconds after you close its window.</li>
+<li>What it learns is in the folder <strong>data</strong> beside the program. Delete that folder to begin again.</li>
+<li>A tool that is not on the laptop is shown as such. The installer adds it.</li>
+</ul>
+
+<h2>If something goes wrong</h2>
+<ul>
+<li><strong>Windows says that it protected your PC:</strong> the program is not signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li><strong>"Needs Thonny":</strong> the day, the facts and four of the other tools use the Python inside Thonny. Install Thonny and open the app again.</li>
+<li><strong>A wrong tool comes up:</strong> open the right one from the list while your words are still in the box. Next time it is first.</li>
+</ul>
+
+<h2>Not tried yet</h2>
+<p>It was tested on made-up notes, on a Windows machine with Edge and Thonny. It has not run on your laptop or on your real notes.</p>
+</body>
+</html>
