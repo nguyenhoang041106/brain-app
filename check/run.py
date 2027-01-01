@@ -191,7 +191,7 @@ def real(installer):
     w.kill(edge)
     check(bool(w.until(lambda: not w.processes("Brain app.exe"), 45)), "the app ends after its window is closed")
     r = subprocess.run([installer, "-go-on"], timeout=120)
-    left = sorted(x for x in w.tree(tools) if not x.startswith("Installer"))
+    left = sorted(x for x in w.tree(tools) if not x.startswith(("Installer", os.path.join("Programs", "Life archive importer", "Settings"))))  # the importer wrote those when it was opened; he may have changed them
     check(r.returncode == 0 and left == [os.path.join("Programs", "Brain app", "data", "settings.json")], f"the undo goes on and leaves only what the app learned: code {r.returncode}", left)
     check(not [x for x in w.links(desktop) if x["Name"].startswith(("Brain app", "Second Brain tools"))], "the shortcuts on the desktop are gone")
     check(w.tree(vault) == before, "the notes are as they were at the end")
