@@ -47,7 +47,7 @@ jobs:
       - name: Build the programs
         run: |
           sh build.sh && sh installer/build.sh && sha256sum "Brain app.exe" "installer/Second Brain installer.exe"
-          unzip -p installer/payload/brain-app-1.0.0.zip "brain-app-1.0.0/Brain app.exe" | cmp - "Brain app.exe" && echo "the installer brings exactly this program"
+          python -c "import zipfile, sys; sys.exit(zipfile.ZipFile('installer/payload/brain-app-1.0.0.zip').read('brain-app-1.0.0/Brain app.exe') != open('Brain app.exe', 'rb').read())" && echo "the installer brings exactly this program"
       - name: Thonny, as its own website offers it
         if: contains('real undo', matrix.group)
         env:

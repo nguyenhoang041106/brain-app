@@ -151,7 +151,7 @@ def real(installer):
     w.screen("1 first look")
     s = ask(address, "state")
     check(s["Folder"] == vault, "it knows the notes from the installer", s["Folder"])
-    away = [t["name"] for t in s["Tools"] if t["state"]]
+    away = [t["name"] for t in s["Tools"] if t["state"] != "ready"]
     check(not away, "every tool is ready", s["Tools"])
 
     def opens(what, do, name="pythonw.exe"):
@@ -179,6 +179,8 @@ def real(installer):
     for t in s["Tools"]:
         if t["kind"] not in ("inside", "say") and t["id"] != "parts":
             opens(t["name"], lambda t=t: ask(address, "start", {"ID": t["id"]}), {"importer": "LifeArchiveImporter.exe"}.get(t["id"], "pythonw.exe"))
+    for p in w.processes("Second Brain installer.exe"):
+        w.kill(p["ProcessId"])  # opened by the app just now
     for page in ("centre", "freshness"):
         r = ask(address, f"page?id={page}&new=1")
         check(r["File"] and not r["Problem"], f"the page of {page} is made with the Python of Thonny", r)

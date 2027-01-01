@@ -37,8 +37,9 @@ func kitWith(t *testing.T, ids ...string) Kit {
 			if tool.Kind == "installer" {
 				write(t, k.Folder, "Installer/"+installerProgram, "x")
 			} else {
-				write(t, k.Folder, "Programs/"+tool.Name+"/"+tool.File+" ", "x") // the folder
-				os.Remove(k.path("Programs", tool.Name, tool.File+" "))
+				if err := os.MkdirAll(k.path("Programs", tool.Name), 0o755); err != nil {
+					t.Fatal(err)
+				}
 				if tool.File != "" {
 					write(t, k.Folder, "Programs/"+tool.Name+"/"+tool.File, "x")
 				}
@@ -251,7 +252,7 @@ func TestTheAppNeverWritesAmongTheNotes(t *testing.T) {
 			t.Errorf("%s: %d", data, code)
 		}
 		if after := snapshot(t, d); !reflect.DeepEqual(before, after) {
-			t.Errorf("%s: something was written", data)
+			t.Errorf("%s: something was written: %v, before %v", data, after, before)
 		}
 	}
 	a := testApp(t) // the other way round: the notes inside the folder of the app

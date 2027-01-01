@@ -51,7 +51,7 @@ func snapshot(t *testing.T, dir string) map[string]string {
 		if err != nil {
 			return err
 		}
-		i, err := d.Info()
+		i, err := os.Lstat(p) // the list of a folder can be behind on Windows
 		if err != nil {
 			return err
 		}
